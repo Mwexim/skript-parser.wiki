@@ -70,4 +70,8 @@ This means that the following process has started after we successfully parsed a
    - What happens is that each addon can decide what they will do with the loaded triggers. In our example with `EvtScriptLoad`, Skript will run all statements in that trigger. This can be done with the parse tree wee stored earlier. Each element from that parse tree is essentially run until all elements have run successfully.
 
 ## How can we run the content consecutively?
+There is a static method in the `Statement` class called `runAll(Statement, TriggerContext)`, which runs all the statements, starting from the first statement given as a parameter of that function. 
 
+How does the parser know if a statement has nested content? Remember what we discussed earlier: sections can add another level of nested code into your parse tree, and that needs to be handled as well. Each statement has an abstract `walk(TriggerContext)` method. This method defines the behaviour of the syntax element. For `Effects`, this behaviour is defined to run the `execute(TriggerContext)` method, which performs an action. For sections, however, this behaviour is different.
+
+This walk-method also returns a `Statement`. It will be the next statement to run. The `runAll(Statement, TriggerContext)` method, therefore, iterates over all the items by *walking* over the first one and then using the result of that function as the next item. When there are no items left, the trigger has successfully run and gets terminated.
