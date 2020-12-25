@@ -1,7 +1,5 @@
-**General**
+#### General
 - [[Home]]
-
-***
 
 #### Parsing
 - [[Pattern matching]]
