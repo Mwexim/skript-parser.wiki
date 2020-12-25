@@ -35,5 +35,6 @@ External contributions are extremely welcome, as I (Syst3ms, owner of the reposi
 
 ## I have other questions, where do I ask them?
 
-You are always welcome to contact us on Discord. We are active in the [Skript Chat server](https://discord.gg/V4qFVnh), where you can find us and discuss the project. We are always open to new contributors!
+You are always welcome to contact us on Discord. We are active in the [Skript Chat server](https://discord.gg/V4qFVnh), where you can find us and discuss the project.
+
 You can contact the owner of this project on Discord, where he's named `Syst3ms#9959`.
