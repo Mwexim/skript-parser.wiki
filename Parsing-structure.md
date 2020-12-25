@@ -3,13 +3,15 @@ This is a follow-up article that explains the structural behaviour of Skript and
 
 That's why I made this document, which will tell you as detailed as possible how Skript handles parsing lexically and structurally.
 
-Terminology used in this document :
- * **the parsing chain** : registration time, parse time and runtime
- * **registration time** : when syntaxes are registered
- * **parse time** : when scripts are parsed, after registration time
- * **runtime** : when scripts are ran, after parse time
- * **Skript** : the Skript Spigot plugin
- * **skript-parser** : this project
+Terminology used in this document:
+ * **the parsing chain**: registration time, parse time and runtime
+ * **registration time**: when syntaxes are registered
+ * **parse time**: when scripts are parsed, after registration time
+ * **runtime**: when scripts are run, after parse time
+ * **Skript**: the Skript Spigot plugin
+ * **skript-parser**: this project
+ * **structural elements**: Statements, Effects, CodeSections, Triggers and so forth.
+ * **parse tree**: a tree consisting of `Statements` that define some sort of inheritance. This means that some statements are nested inside another one.
 
 ## The start of everything
 As you have read in the [other](https://github.com/SkriptLang/skript-parser/wiki/Pattern-matching/) article, the parsing chain starts with the registration of all syntax. We will not be repeating what was already said, but the main key to remember here is that all syntax is bundled **before** the actual script is parsed. This means that all rulesets already have been defined at this point.
