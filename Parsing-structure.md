@@ -10,9 +10,6 @@ Terminology used in this document :
  * **runtime** : when scripts are ran, after parse time
  * **Skript** : the Skript Spigot plugin
  * **skript-parser** : this project
- * **literal** : parse time-constant, whose value can always be directly obtained from the corresponding string.
- * **variable** : similar to other languages' variables ; they are of the form `{...}`, but their precise description is not the aim of this document.
- * **conditional expression** : a boolean expression specifically made to be used as a condition. They are unlike Skript's condition in the sense that they can be used as expressions.
 
 ## The start of everything
 As you have read in the [other](https://github.com/SkriptLang/skript-parser/wiki/Pattern-matching/) article, the parsing chain starts with the registration of all syntax. We will not be repeating what was already said, but the main key to remember here is that all syntax is bundled **before** the actual script is parsed. This means that all rulesets already have been defined at this point.
@@ -40,7 +37,7 @@ As described in the previous paragraph, triggers are not parsed and loaded in th
 Parsing triggers is done in the order they occur in the file, but loading their content is done in the order specified in the syntax class (`SkriptEvent#getLoadingPriority()`).
 
 ## What happens next?
-We arranged the file and parsed all triggers into their respective structural elements. What happens next is the loading of all the elements inside that trigger. These elements can be `CodeSections` (like the `if`-statement) or `Effects` (like the `print`-effect). Let's our previous example and expand it a bit:
+We arranged the file and parsed all triggers into their respective structural elements. What happens next is the loading of all the elements inside that trigger. These elements can be `CodeSections` (like the `if`-statement) or `Effects` (like the `print`-effect). Let's look at our previous example and expand it a bit:
 ```vb
 on script load:
     if 1 > 0:
@@ -61,7 +58,7 @@ The general rule of thumb is when a line is indented more than the line before, 
 
 This means that the following process has started after we successfully parsed a trigger:
 1. The content of the trigger is loaded:
-   - If it is a `CodeSection`, the content of that section is loaded. This is an infinite process. There can be multiple sections nested between each other!
+   - If it is a `CodeSection`, the content of that section is loaded. This is an infinite process. There can be multiple sections nested inside each other!
      Go back to step 1, but now for the parsed section.
    - If it is an `Effect`, it is parsed. This means that the line of code is parsed against all registered effects. If a match is found, the effect is initiated and stored as an **item** of the section it is in. 
      Note that triggers are essentially equal to sections. The only difference is that they are only allowed at top-level code.
@@ -70,7 +67,7 @@ This means that the following process has started after we successfully parsed a
       - For example: `EvtScriptLoad` does something when the script is loaded. When the trigger of this event is successfully loaded, it is handled by its registrar (in this case Skript itself). The registrar adds the trigger to a list, so it can use it later. This process is called **handling the trigger**. Most of the time, the trigger is just added to a list so it can be used again later (see step 3).
 3. `SkriptAddon#finishedLoading()` is called on all registered addons.
    - It's at this place that the magic happens. Remember the list of triggers we stored earlier in step 2? It's here that we'll need them.
-   - What happens is that each addon can decide what they will do with the loaded trigger. In our example with `EvtScriptLoad`, Skript will run all statements in that trigger. This can be done with the *parse tree* wee stored earlier. Each element from that parse tree is essentially run until all elements have run successfully.
+   - What happens is that each addon can decide what they will do with the loaded triggers. In our example with `EvtScriptLoad`, Skript will run all statements in that trigger. This can be done with the parse tree wee stored earlier. Each element from that parse tree is essentially run until all elements have run successfully.
 
-
+## How can we run the content consecutively?
 
