@@ -15,3 +15,19 @@ Terminology used in this document :
  * **literal** : parse time-constant, whose value can always be directly obtained from the corresponding string.
  * **variable** : similar to other languages' variables ; they are of the form `{...}`, but their precise description is not the aim of this document.
  * **conditional expression** : a boolean expression specifically made to be used as a condition. They are unlike Skript's condition in the sense that they can be used as expressions.
+
+## The start of everything
+As you have read in the [other](https://github.com/SkriptLang/skript-parser/wiki/Pattern-matching/) article, the parsing chain starts with the registration of all syntax. We will not be repeating what was already said, but the main key to remember here is that all syntax is bundled **before** the actual script is parsed. This means that all rulesets already have been defined at this point.
+
+The parser will take in a file and will read its lines one by one. This means that each line should have a different form of syntax in it and will perform a different kind of task.
+
+Before the parser reads the lines, they are structured into ´FileElement´s:
+* Comments are erased from this list and will be put into ´VoidElement´s, essentially doing nothing.
+* Multiline tokens are taken into account and their lines are merged into one ´FileElement´:
+```vb
+on script load:
+	print "Hello World, this line\
+	continues at the next lines"
+```
+* Other add-ons can participate in this process as well, allowing unique structures that would not be possible otherwise.
+
