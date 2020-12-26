@@ -3,6 +3,8 @@ This is a follow-up article that explains the structural behaviour of Skript and
 
 That's why I made this document, which will tell you as detailed as possible how Skript handles parsing lexically and structurally.
 
+This document was made by @Mwexim and is shared on the wiki to provide further information to potential contributors.
+
 Terminology used in this document:
  * **the parsing chain**: registration time, parse time and runtime
  * **registration time**: when syntaxes are registered
