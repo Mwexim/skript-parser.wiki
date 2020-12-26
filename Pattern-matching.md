@@ -1,7 +1,7 @@
 # Pattern matching explained
 This is a detailed explanation of the approach to Skript parsing used in skript-parser's code. This document is meant as an introduction to the inner mechanics of skript-parser, hopefully encouraging contribution.
 
-This document was made by @Syst3ms and is shared on the wiki to provide further information to potential contributors. This article will mostly talk about the parsing of **patterns** in this project.
+This document was made by @Syst3ms and is shared on the wiki to provide further information to potential contributors.
 
 Terminology used in this document :
  * **the parsing chain** : registration time, parse time and runtime
