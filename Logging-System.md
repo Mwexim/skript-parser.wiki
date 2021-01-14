@@ -39,3 +39,8 @@ The following process essentially starts when recursing:
 - The current context is always 'matching' (although it can be different theoretically, we will not cover why, since it is not important).
 - The **recursed** context will always start with 'matching' as well. This makes sense when you think about it: if we're parsing an expression inside an expression, we're matching another expression.
 - When the `callback()` function is executed, the recession is stopped. We return back to the context of the previous element (not the first one!).
+
+## Finalizing entries
+Logged entries (errors, warnings, info) are not used by default, they need to be finalized first. Once they are, they cannot be changed anymore. This will also clear all current logs and reset the last error context to `MATCHING` (since we already handled the error, we need to erase the current information).
+
+Once the parser is done, we can `close()` the logger to retrieve all relevant logs. This includes all warnings and information messages if no errors were present and otherwise only those specified errors. Once the logger is closed, it cannot be used anymore.
