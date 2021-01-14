@@ -40,6 +40,7 @@ As described in the previous paragraph, triggers are not parsed and loaded in th
 
 - **Parsing** is the process of matching lines of code with the registered syntax. It parses the code into structural elements (`Triggers` in this example) that can be used later to perform actions.
 - **Loading** code means that you execute the code within the trigger (or section). In order to do that, we have to parse the code that happens within this trigger (otherwise we don't know what we need to execute). 
+  
   Therefore, loading a trigger would mean you would parse all the lines within that trigger and transform them into structural elements. These elements can be `Sections`, `Effects` and even `Expressions`. Then, these parsed structural elements are executed.
 
 Parsing triggers is done in the order they occur in the file, but loading their content is done in the order specified in the syntax class (`SkriptEvent#getLoadingPriority()`). High-priority events will be loaded first.
