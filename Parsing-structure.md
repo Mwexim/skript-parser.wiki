@@ -3,7 +3,7 @@ This is a follow-up article that explains the structural behaviour of Skript and
 
 That's why I made this document, which will tell you as detailed as possible how Skript handles parsing lexically and structurally.
 
-This document was made by @Mwexim and is shared on the wiki to provide further information to potential contributors.
+This document was made by Mwexim and is shared on the wiki to provide further information to potential contributors.
 
 Terminology used in this document:
  * **the parsing chain**: registration time, parse time and runtime
@@ -12,15 +12,16 @@ Terminology used in this document:
  * **runtime**: when scripts are run, after parse time
  * **Skript**: the Skript Spigot plugin
  * **skript-parser**: this project
- * **structural elements**: Statements, Effects, CodeSections, Triggers and so forth.
+ * **structural elements**: Statements, Effects, CodeSections, Triggers and so forth. Expressions are not a part of this.
  * **parse tree**: a tree consisting of `Statements` that define some sort of inheritance. This means that some statements are nested inside another one.
 
 ## The start of everything
-As you have read in the [other](https://github.com/SkriptLang/skript-parser/wiki/Pattern-matching/) article, the parsing chain starts with the registration of all syntax. We will not be repeating what was already said, but the main key to remember here is that all syntax is bundled **before** the actual script is parsed. This means that all rulesets already have been defined at this point.
+As you have read in the [other](https://github.com/SkriptLang/skript-parser/wiki/Pattern-matching/) article, the parsing chain starts with the registration of all syntax. We will not be repeating what was already said, but the main key to remember here is that all syntax is bundled *before* the actual script is parsed. This means that all rulesets already have been defined at this point.
 
-The parser will take in a file and will read its lines one by one. This means that each line should have a different form of syntax in it and will perform a different kind of task.
+The parser will take in a file and will read its lines one by one. This means that each line should contain a different form of syntax and will perform a different kind of task. This is the general rule in Skript and ensures the easy-to-understand feeling.
 
 Before the parser reads the lines, they are structured into `FileElements`:
+* Events and sections are put into `FileSections` instead (extends `FileElement` of course). All elements that have **more** indentation than said section are put inside this `FileSection`.
 * Comments are erased from this list and will be put into `VoidElements`, essentially doing nothing.
 * Multiline tokens are taken into account and their lines are merged into one `FileElement`:
 ```vb
@@ -30,15 +31,18 @@ on script load:
 ```
 * Other add-ons can participate in this process as well, allowing unique structures that would not be possible otherwise.
 
-These elements are now ordered by **indentation**. This means that elements with lower indentation will have a higher priority. The elements that have no indentation will be loaded first. They are called **triggers** or events. These triggers are parsed in the order they occur in the file but are loaded in a different order.
+As said before, all elements are structured by indentation in their respective `FileSection`. This process is now terminated and it will return a List with all top-level elements (which are always `FileSections`, because they are all triggers). This is very handy, as we don't need to order any element further down the parsing chain.
+
+Thus, the elements that have no indentation will be loaded first. They are called *triggers* or *events*. These triggers are parsed in the order they occur in the file but are loaded in a different order.
 
 ## Difference between parsing and loading
 As described in the previous paragraph, triggers are not parsed and loaded in the same order.
 
 - **Parsing** is the process of matching lines of code with the registered syntax. It parses the code into structural elements (`Triggers` in this example) that can be used later to perform actions.
-- **Loading** code means that you are parsing code that happens within triggers and other structural elements. Loading a trigger would mean you would parse all the lines within that trigger and transform them into structural elements. These elements can be `Sections`, `Effects` and even `Expressions`.
+- **Loading** code means that you execute the code within the trigger (or section). In order to do that, we have to parse the code that happens within this trigger (otherwise we don't know what we need to execute). 
+  Therefore, loading a trigger would mean you would parse all the lines within that trigger and transform them into structural elements. These elements can be `Sections`, `Effects` and even `Expressions`. Then, these parsed structural elements are executed.
 
-Parsing triggers is done in the order they occur in the file, but loading their content is done in the order specified in the syntax class (`SkriptEvent#getLoadingPriority()`).
+Parsing triggers is done in the order they occur in the file, but loading their content is done in the order specified in the syntax class (`SkriptEvent#getLoadingPriority()`). High-priority events will be loaded first.
 
 ## What happens next?
 We arranged the file and parsed all triggers into their respective structural elements. What happens next is the loading of all the elements inside that trigger. These elements can be `CodeSections` (like the `if`-statement) or `Effects` (like the `print`-effect). Let's look at our previous example and expand it a bit:
