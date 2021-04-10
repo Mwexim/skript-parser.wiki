@@ -13,6 +13,27 @@ As you can witness, the code speaks for itself. If I'd show this to my grandma, 
 
 ### Basic types
 Like each language, Skript has a set of basic types. We do not call them *primitive* types, because that is not what they are defined as. Skript types correspond to Java classes, the `object` type is the supertype.
-* `booleans` are either `true` or `false`. Skript provides alternatives like `on/off` and `yes/no`.
-* `integers` are both negative and positive numbers with no decimals. There practically no limit on these integers, hence why there isn't an unsigned variant. Examples could be `100`, `234` or `-9999`. You can use an underscore ('_') to format large numbers better, like `1_000_000`.
-* `numbers` can be all possible numbers, with technically an infinite amount of decimals. All integers are by definition numbers, but not the other way around. Examples are `1.03` and `-234.567`
+
+#### Booleans
+Booleans are either `true` or `false`. Skript provides alternatives like `on/off` and `yes/no`.
+
+#### Integers and numbers
+Integers are both negative and positive numbers with no decimals. There practically no limit on these integers, hence why there isn't an unsigned variant. Examples could be `100`, `234` or `-9999`. You can use an underscore ('_') to format large numbers better, like `1_000_000`.
+
+Numbers can be all possible numbers, with technically an infinite amount of decimals. All integers are by definition numbers, but not the other way around. Examples are `1.03` and `-234.567`
+
+One can perform numerical operations between different numbers.
+```vb
+5 + 3     # Sum of two numbers
+27 - 13   # Difference between two numbers
+2.07 * 3  # Product of two numbers
+5 / 2     # Number division
+2 ^ 3     # Exponentiation
+```
+
+#### Strings
+Strings are used to express bits of text. All Unicode characters are supported and strings are formed very similarly to most other programming languages. 
+
+There are multiple possibilities to express a text:
+* `"Hello World"` is a normal string. Later on, we will see that you can use expressions and tags inside normal strings to change how your text actually looks.
+* `'Hello World'` is a literal string. Unlike the normal string, a literal string is used to only represent the text inside. It is not possible to use expressions inside this string.
