@@ -1,5 +1,3 @@
-# Logging system explained
-
 This particular article will provide some more information about the logging system we use in this project. It is not something 'unique' or 'magical': there are other projects out there that will use a similar if not the same approach to logging.
 
 Nevertheless, explaining the ins and outs is always beneficial.
