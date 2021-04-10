@@ -2,7 +2,7 @@
 - [[Home]]
 
 ## Language
-- Overview
+- [[Language Overview]]
 
 ## Parsing
 - [[Pattern matching]]
