@@ -1,4 +1,3 @@
-# Parsing structure explained
 This is a follow-up article that explains the structural behaviour of Skript and how elements behave in a Skript. It is advised that you read [this](https://github.com/SkriptLang/skript-parser/wiki/Pattern-matching/) article first to get a better understanding of how the pattern matching works. Skript may sometimes be very frightening to new contributors, since the parsing systems *seems* such a mess at times and it is difficult to get a hold of what is going on at which moment. This leads in contributors being scared away or only contributing to the so-called *syntax classes*, since they follow a simple and consistent path.
 
 That's why I made this document, which will tell you as detailed as possible how Skript handles parsing lexically and structurally.
