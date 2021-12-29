@@ -47,12 +47,12 @@ Especially be careful when using all-around regex patterns like `<.+>` at the st
 
 ### Expression elements
 These are indicated by a pair of per cent signs (ex: `%type%`). An expression element represents, well, an expression of a given type that will act as input when writing an application. The possible types are also only registered at registration time (the types guaranteed by skript-parser can be found further in the document). Yet, additional restrictions can be applied to expression elements:
-	 * `%*type%`: the application must use a *literal* in place of the element.  
-	 * `%~type%`: the application must *not* use a literal in place of the element.
-	 * `%^type%`: the application must use a *variable* in place of the element.
-	 * `%=boolean%`: the application *can* use a *conditional expression* in place of this element.
-	 * `%type?%`: if this element is omitted in the application (due to an optional group for example), skript-parser will use the default expression provided by the given type. It will **always** do that.
-	 * `%type1/type2%`: allows the application to use an expression of either type. This can be combined with the previous restrictions, which would apply to all types indiscriminately. The only restriction that cannot be used with multiple type possibilities is the nullable restriction (the `?` flag) because skript-parser would not know which default expression to pick for you.
+- `%*type%`: the application must use a *literal* in place of the element.  
+- `%~type%`: the application must *not* use a literal in place of the element.
+- `%^type%`: the application must use a *variable* in place of the element.
+- `%=boolean%`: the application *can* use a *conditional expression* in place of this element.
+- `%type?%`: if this element is omitted in the application (due to an optional group for example), skript-parser will use the default expression provided by the given type. It will **always** do that.
+- `%type1/type2%`: allows the application to use an expression of either type. This can be combined with the previous restrictions, which would apply to all types indiscriminately. The only restriction that cannot be used with multiple type possibilities is the nullable restriction (the `?` flag) because skript-parser would not know which default expression to pick for you.
 
 ## Additional remarks
 The parser also provides a set of additional features and functionalities to extend the possibilities of the developers even further.
