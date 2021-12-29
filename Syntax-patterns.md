@@ -15,7 +15,6 @@ Suppose we have the following inputs with the pattern `attacker`:
 attcker     # fail
 attacker    # success
 ```
-
 ### Optional groups
 An optional group consists of a simple element, or multiple, that can be omitted if desired by the user. It usually serves as a way to give more variety to the syntax, though it can be used to add optional parameters. It is indicated by square brackets (ex: `[optional]`) around the optional elements.
 
