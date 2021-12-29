@@ -60,6 +60,6 @@ The parser also provides a set of additional features and functionalities to ext
 ### Parse marks
 Parse marks are marks that can be put before any so-called *option elements*. Option elements are the instances used in the optional group and the choice group. As one could already guess, the optional group always has one option element, the choice group can have multiple separated by a pipe.
 
-Parse marks can be numbers or strings, followed by a semicolon (ex: ´[mark:option]´) that mark the option elements. They are not required and absent by default, but if provided, the parser will correctly deliver the chosen option elements to the developer.
+Parse marks can be numbers or strings, followed by a semicolon (ex: `[mark:option]`) that mark the option elements. They are not required and absent by default, but if provided, the parser will correctly deliver the chosen option elements to the developer.
 
 The pattern `[the] (first|last) element out of %~objects%` provides an excellent example. The developer needs to know whether the user employed 'first' or 'last' in his application, to correctly implement the expression. One can add parse marks to correctly demarcate the difference between the two options, like `[the] (0:first|1:last) element out of %~objects%`.
