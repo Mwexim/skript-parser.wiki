@@ -30,9 +30,3 @@ This repository currently contains two main branches :
 ## Contributing 
 
 External contributions are extremely welcome, as I (Syst3ms, owner of the repository) and other contributors don't have enough time to contribute to the repository regularly. Adding features is obviously amazing, but smaller things such as cleaning up the code and adding documentation can go a long way for the project. If you want to start contributing, simply clone the Git repository and start working from here. I recommend using IntelliJ IDEA, it's my IDE of choice, and some annotations are only properly understood and handled by it.
-
-## I have other questions, where do I ask them?
-
-You are always welcome to contact us on Discord. We are active in the [Skript Chat server](https://discord.gg/V4qFVnh), where you can find us and discuss the project.
-
-You can contact the owner of this project on Discord, where he's named `Syst3ms#9959`.
